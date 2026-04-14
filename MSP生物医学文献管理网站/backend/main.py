@@ -1,12 +1,11 @@
 # backend/main.py
 from fastapi import FastAPI
-from backend.routers import projects
+from backend.routers import projects, literature
 
 app = FastAPI(title="MSP 文献管理系统")
 
 app.include_router(projects.router)
-
-# literature router 在 Task 6 添加
+app.include_router(literature.router)
 
 
 @app.get("/healthz")
